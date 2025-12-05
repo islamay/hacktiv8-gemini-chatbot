@@ -1,0 +1,145 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Styling Umum untuk Chat Box */
+#chat-box {
+  display: flex;
+  flex-direction: column;
+  /* Pesan akan tersusun vertikal */
+  padding: 10px;
+  /*  */
+}
+
+/* Styling Dasar untuk Setiap Pesan */
+.message {
+  max-width: 70%;
+  /* Batasi lebar pesan agar tidak memenuhi layar */
+  padding: 10px 15px;
+  margin: 5px 0;
+  border-radius: 20px;
+  word-wrap: break-word;
+  /* Pastikan teks panjang tidak merusak tata letak */
+}
+
+/* --- Pengaturan Posisi (Alignment) --- */
+
+/* Pesan Pengguna (User) - Pindah ke KANAN */
+.message.user {
+  /* Warna latar belakang berbeda untuk pengguna */
+  background-color: #007bff;
+  /* Biru */
+  color: white;
+
+  /* TRICK UTAMA: margin-left: auto; */
+  /* Ini akan mendorong elemen ke sisi paling kanan dari container (chat-box) */
+  margin-left: auto;
+  margin-right: 5px;
+  /* Sedikit jarak dari tepi kanan */
+  border-top-right-radius: 5px;
+  /* Opsi: bentuk ujung yang berbeda */
+}
+
+/* Pesan Bot, Thinking, & Error - Pindah ke KIRI */
+.message.bot,
+.message.thinking,
+.message.error {
+  /* Warna latar belakang berbeda untuk bot/system */
+  background-color: #e9e9eb;
+  /* Abu-abu muda */
+  color: #333;
+
+  /* TRICK UTAMA: margin-right: auto; */
+  /* Ini akan mendorong elemen ke sisi paling kiri (standar) */
+  margin-right: auto;
+  margin-left: 5px;
+  /* Sedikit jarak dari tepi kiri */
+  border-top-left-radius: 5px;
+  /* Opsi: bentuk ujung yang berbeda */
+}
+
+/* Tambahan: Styling khusus untuk pesan thinking/error */
+.message.thinking {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  /* Merah muda untuk error */
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.chat-box {
+  height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #fafafa;
+  margin-bottom: 10px;
+}
+
+.message {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 20px;
+  max-width: 80%;
+  display: inline-block;
+}
+
+.message.user {
+  float: right;
+  text-align: right;
+}
+
+.message.bot {
+  background-color: #dff6dd;
+  float: left;
+  text-align: left;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background-color: #0d6efd;
+  color: white;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0b5ed7;
+}
